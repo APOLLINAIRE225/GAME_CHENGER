@@ -1,0 +1,27 @@
+
+• Le crash natif est corrigé.
+
+  Cause exacte: l’app plantait au boot dans MainApplication.onCreate avec SoLoaderDSONotFoundError: libreactnative.so. Le vrai problème n’était pas Metro ni ton code JS, mais l’installation
+  Android: l’AVD utilisait une instance app incohérente côté ABI. J’ai forcé un build x86_64 pour l’émulateur, puis désinstallé complètement com.gamechanger.app et réinstallé l’APK propre.
+  Vérification faite:
+
+  - l’APK contient bien lib/x86_64/libreactnative.so
+  - l’app installée est maintenant vue comme primaryCpuAbi=x86_64
+  - le log montre ensuite Load ... lib/x86_64/libreactnative.so ... : ok
+
+  J’ai aussi relancé Metro et Expo a rebundlé index.ts, puis a rouvert exp+game-changer://... sur Pixel_8. Si tu regardes l’émulateur maintenant, tu devrais être sur le dev build qui se cha
+  rge. Si tu vois encore juste le launcher, attends quelques secondes puis ouvre de nouveau l’app GAME CHANGER dans l’AVD: cette fois le crash libreactnative.so n’est plus le blocage.
+
+  Les changements utiles sont dans mobile/android/gradle.properties:30 avec reactNativeArchitectures=x86_64 pour l’émulateur. Si tu veux, je peux faire le prochain passage pour rendre ça
+  propre pour les deux cibles:
+
+  - émulateur x86_64
+  - téléphone réel arm64-v8a
+
+  sans devoir basculer manuellement.
+
+─ Worked for 1h 04m 43s ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+› fait un script puissante qui demare tout ensemble app mobile et web et leur partenaire the_heartbeat
+

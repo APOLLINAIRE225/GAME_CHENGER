@@ -1,0 +1,42 @@
+# root
+/.codex/
+/.codex
+/.logs/
+/tmp/
+
+# secrets
+.env
+.env.*
+*.key
+*.pem
+youtube_data_v3_api_key.txt
+
+# node
+node_modules/
+**/node_modules/
+
+# frontend
+frontend/.next/
+frontend/.next_corrupt_perm_backup_*/
+frontend/out/
+frontend/build/
+
+# mobile / expo
+.expo/
+mobile/.expo/
+mobile/.git_backup_*/
+mobile/.gradle-home/
+mobile/dist/
+mobile/web-build/
+mobile/android/
+mobile/ios/
+
+# backend
+backend/dist/
+backend/key.txt
+coverage/
+
+# misc
+.DS_Store
+*.log
+*.tsbuildinfo

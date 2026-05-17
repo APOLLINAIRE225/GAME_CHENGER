@@ -1,0 +1,148 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model deposits {
+  id              String   @id(map: "PK_f49ba0cd446eaf7abb4953385d9") @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  user_id         String   @db.Uuid
+  amount          Decimal  @db.Decimal(14, 2)
+  method          String   @db.VarChar
+  transaction_ref String?  @db.VarChar
+  tier            String?  @db.VarChar
+  status          String   @default("pending") @db.VarChar
+  admin_note      String?  @db.VarChar
+  created_at      DateTime @default(now()) @db.Timestamp(6)
+  updated_at      DateTime @default(now()) @db.Timestamp(6)
+  profiles        profiles @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "FK_109b9d3209e5c344dae2ca8f221")
+}
+
+model profiles {
+  id            String        @id(map: "PK_8e520eb4da7dc01d0e190447c8e") @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  username      String        @unique(map: "UQ_d1ea35db5be7c08520d70dc03f8") @db.VarChar
+  email         String        @unique(map: "UQ_5b49bd22c967ce2829ca8f17720") @db.VarChar
+  password_hash String        @db.VarChar
+  phone         String?       @db.VarChar
+  role          String        @default("user") @db.VarChar
+  created_at    DateTime      @default(now()) @db.Timestamp(6)
+  deposits      deposits[]
+  withdrawals   withdrawals[]
+}
+
+model tournament_players {
+  id            String   @id(map: "PK_f6d9adf041fd0f856fd78734994") @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  tournament_id String   @db.Uuid
+  user_id       String   @db.Uuid
+  username      String   @db.VarChar
+  score         Int      @default(0)
+  rank          Int      @default(0)
+  joined_at     DateTime @default(now()) @db.Timestamp(6)
+}
+
+model tournaments {
+  id           String   @id(map: "PK_6d5d129da7a80cf99e8ad4833a9") @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  level        String   @db.VarChar
+  mise         Decimal  @db.Decimal(14, 2)
+  prize        Decimal  @db.Decimal(14, 2)
+  status       String   @default("waiting") @db.VarChar
+  winner_id    String?  @db.Uuid
+  player_count Int      @default(0)
+  created_at   DateTime @default(now()) @db.Timestamp(6)
+  updated_at   DateTime @default(now()) @db.Timestamp(6)
+}
+
+model wallet_transactions {
+  id            String   @id(map: "PK_5120f131bde2cda940ec1a621db") @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  user_id       String   @db.Uuid
+  type          String   @db.VarChar
+  direction     String   @db.VarChar
+  amount        Decimal  @db.Decimal(14, 2)
+  balance_after Decimal  @db.Decimal(14, 2)
+  reference     String?  @db.VarChar
+  description   String?  @db.VarChar
+  metadata      Json?
+  created_at    DateTime @default(now()) @db.Timestamp(6)
+}
+
+model wallets {
+  id         String   @id(map: "PK_8402e5df5a30a229380e83e4f7e") @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  user_id    String   @unique(map: "UQ_92558c08091598f7a4439586cda") @db.Uuid
+  balance    Decimal  @default(0) @db.Decimal(14, 2)
+  updated_at DateTime @default(now()) @db.Timestamp(6)
+}
+
+model withdrawals {
+  id              String   @id(map: "PK_9871ec481baa7755f8bd8b7c7e9") @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  user_id         String   @db.Uuid
+  amount          Decimal  @db.Decimal(14, 2)
+  method          String   @db.VarChar
+  payout_number   String   @db.VarChar
+  status          String   @default("pending") @db.VarChar
+  admin_note      String?  @db.VarChar
+  transaction_ref String?  @db.VarChar
+  created_at      DateTime @default(now()) @db.Timestamp(6)
+  updated_at      DateTime @default(now()) @db.Timestamp(6)
+  profiles        profiles @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "FK_0bd35ddb3acfb323ae3e024d2f8")
+}
+
+model youtube_task_claims {
+  id            String    @id(map: "PK_youtube_task_claims") @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  task_id       String    @db.Uuid
+  user_id       String    @db.Uuid
+  status        String    @default("pending") @db.VarChar
+  attempt_count Int       @default(0)
+  open_token    String?   @db.VarChar(120)
+  device_fingerprint_open String? @db.VarChar(64)
+  device_fingerprint_claim String? @db.VarChar(64)
+  open_context  Json?
+  verify_context Json?
+  behavior_metrics Json?
+  opened_ip     String?   @db.VarChar(64)
+  claim_ip      String?   @db.VarChar(64)
+  heartbeat_count Int     @default(0)
+  first_heartbeat_at DateTime? @db.Timestamptz(6)
+  last_heartbeat_at DateTime? @db.Timestamptz(6)
+  behavior_score Int?
+  risk_score    Int?
+  risk_status   String?   @db.VarChar(32)
+  risk_reasons  Json?
+  review_required Boolean @default(false)
+  cooling_until DateTime? @db.Timestamptz(6)
+  opened_at     DateTime? @db.Timestamptz(6)
+  verified_at   DateTime? @db.Timestamptz(6)
+  rewarded_at   DateTime? @db.Timestamptz(6)
+  revoked_at    DateTime? @db.Timestamptz(6)
+  revocation_reason String? @db.VarChar(255)
+  submitted_code String?  @db.VarChar(120)
+  created_at    DateTime  @default(now()) @db.Timestamp(6)
+  updated_at    DateTime  @default(now()) @db.Timestamp(6)
+
+  @@unique([task_id, user_id], map: "uq_youtube_task_claims_task_user")
+  @@index([task_id], map: "idx_youtube_task_claims_task_id")
+  @@index([user_id], map: "idx_youtube_task_claims_user_id")
+}
+
+model youtube_tasks {
+  id                       String    @id(map: "PK_youtube_tasks") @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  title                    String    @db.VarChar
+  description              String?
+  youtube_url              String    @db.VarChar
+  thumbnail_url            String?   @db.VarChar(500)
+  reward_amount            Decimal   @default(0) @db.Decimal(14, 2)
+  verification_type        String    @default("secret_code") @db.VarChar
+  secret_code_hash         String    @db.VarChar
+  secret_code_admin_value  String?   @db.VarChar(120)
+  status                   String    @default("draft") @db.VarChar
+  starts_at                DateTime? @db.Timestamptz(6)
+  ends_at                  DateTime? @db.Timestamptz(6)
+  max_claims               Int?
+  max_attempts_per_user    Int       @default(3)
+  min_seconds_before_verify Int      @default(0)
+  created_at               DateTime  @default(now()) @db.Timestamp(6)
+  updated_at               DateTime  @default(now()) @db.Timestamp(6)
+
+  @@index([status, starts_at, ends_at], map: "idx_youtube_tasks_status_starts_ends")
+}

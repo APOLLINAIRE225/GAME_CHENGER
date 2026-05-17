@@ -1,0 +1,15 @@
+Create ad unit
+Ad unit successfully created
+New ad units may take up to an hour to start showing ads. Want to test with sample ad units while you wait?
+Next, place the ad unit inside your app
+Follow these instructions:
+
+    Complete the instructions in the Google Mobile Ads SDK guide using this app ID:
+    GAME CHANGERca-app-pub-1567328071092607~1142233452
+
+Follow the rewarded implementation guide to integrate the SDK. You'll specify ad type and placement when you integrate the code using this ad unit ID:
+GC_Rewarded_Mainca-app-pub-1567328071092607/4421791469
+
+    Review the AdMob policies to ensure your implementation complies.
+
+© 2026 Google Privacy Terms
